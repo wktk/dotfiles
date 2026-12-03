@@ -54,6 +54,7 @@ for _rc_dir in \
   "${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/bin}" \
   "${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/sbin}" \
   "$HOME/bin" \
+  "$HOME/.opencode/bin" \
   "$HOME/.local/bin"
 do
   [ -d "$_rc_dir" ] || continue
