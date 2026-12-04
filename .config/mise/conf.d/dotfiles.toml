@@ -1,0 +1,6 @@
+# Tool versions differ per machine; `mise use -g` writes them to
+# ~/.config/mise/config.toml, which is not part of this repository.
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "python", "ruby"]
+python.uv_venv_auto = "source"

@@ -11,6 +11,7 @@ DOTFILES="
   .bin
   .claude/statusline-command.sh
   .config/git/ignore
+  .config/mise/conf.d/dotfiles.toml
   .gitconfig
   .inputrc
   .tmux
@@ -69,13 +70,19 @@ fi
 
 if [ "$(uname)" = "Darwin" ] && command -v brew > /dev/null; then
   brew install \
-    asdf \
     font-biz-udgothic \
     font-udev-gothic \
     font-udev-gothic-nf \
     fzf \
     zoxide \
     zsh-completions \
+
+  # Homebrew has no mise bottle for Intel Macs and would build it from source.
+  if [ "$(uname -m)" = arm64 ]; then
+    brew install mise
+  elif ! command -v mise > /dev/null; then
+    echo "Note: install mise with \`curl https://mise.run | sh\` (no Homebrew bottle for Intel Macs)." >&2
+  fi
 
   # compinit rejects zsh-completions while its parent directory is group-writable.
   # Only the owner can change it, e.g. not when another user installed Homebrew.
