@@ -5,7 +5,6 @@ cd "$(dirname "$0")" || exit 1
 
 DOTFILES="
   .actrc
-  .asdfrc
   .bash_profile
   .bashrc
   .bin
@@ -24,6 +23,7 @@ DOTFILES="
 "
 
 RETIRED="
+  .asdfrc
   .profile
   .oh-my-zsh
   .zprezto

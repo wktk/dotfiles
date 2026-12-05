@@ -41,16 +41,10 @@ else
   shopt -q login_shell && _rc_login=1
 fi
 
-# Machines not yet moved to mise keep asdf's shims. Checking mise's shims
-# rather than the mise command keeps tools that only asdf has yet while mise
-# is installed but has installed nothing.
-_rc_shims="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims"
-[ -d "$_rc_shims" ] || _rc_shims="${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
-
 _rc_path=
 # Listed from the highest to the lowest priority.
 for _rc_dir in \
-  "$_rc_shims" \
+  "${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims" \
   "$HOME/.antigravity/antigravity/bin" \
   /opt/local/bin \
   /opt/local/sbin \
@@ -79,7 +73,7 @@ while [ -n "$_rc_rest" ]; do
   [ -n "$_rc_dir" ] && _rc_path_add "$_rc_dir"
 done
 export PATH="$_rc_path"
-unset _rc_path _rc_rest _rc_dir _rc_login _rc_shims
+unset _rc_path _rc_rest _rc_dir _rc_login
 unset -f _rc_path_add
 
 export EDITOR=vim
@@ -522,19 +516,6 @@ if [ "$_rc_shell" = zsh ]; then
   PROMPT='${SSH_CONNECTION:+%7F%n@%m:%f}$(_rc_prompt_dir)%f %(!.#.$) '
 else
   PS1='${SSH_CONNECTION:+\[\e[37m\]\u@\h:\[\e[0m\]}$(_rc_prompt_dir)\[\e[0m\] \$ '
-fi
-
-# init *env
-if ! command -v mise > /dev/null && command -v asdf > /dev/null; then
-  # zsh gets _asdf from Homebrew's site-functions.
-  if [ "$_rc_shell" = bash ]; then
-    eval "$(asdf completion bash)"
-  fi
-  _rc_java_home="${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/java/set-java-home.$_rc_shell"
-  if [ -f "$_rc_java_home" ]; then
-    . "$_rc_java_home"
-  fi
-  unset _rc_java_home
 fi
 
 if [ -f "$HOME/.profile_local" ]; then
